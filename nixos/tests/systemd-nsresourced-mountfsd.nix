@@ -14,14 +14,6 @@
 
   nodes.machine = { config, ... }: {
     boot.kernelPackages = lib.mkIf latestKernel pkgs.linuxPackages_latest;
-    # Currently, kernel BTF enabled systemd is not the default yet.
-    systemd.package = config.boot.kernelPackages.systemd;
-    systemd.additionalUpstreamSystemUnits = [
-      "systemd-nsresourced.socket"
-      "systemd-nsresourced.service"
-      "systemd-mountfsd.socket"
-      "systemd-mountfsd.service"
-    ];
   };
 
   testScript = ''

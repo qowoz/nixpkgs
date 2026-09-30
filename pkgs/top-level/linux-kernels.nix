@@ -218,9 +218,13 @@ in
 
         # systemd compiled against this kernel's BTF, so its BPF programs
         # (nsresourced/mountfsd, networkd) match the kernel that will run.
-        systemd = pkgs.systemd.override {
-          vmlinux-btf = self.ebpf-headers;
-        };
+        systemd =
+          if lib.versionAtLeast kernel.version "6.12" then
+            pkgs.systemd.override {
+              vmlinux-btf = self.ebpf-headers;
+            }
+          else
+            null;
 
         inherit (kernel) stdenv; # in particular, use the same compiler by default
 
