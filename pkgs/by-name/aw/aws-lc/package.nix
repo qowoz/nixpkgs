@@ -97,6 +97,11 @@ stdenv.mkDerivation (finalAttrs: {
 
     substituteInPlace CMakeLists.txt \
       --replace-fail "if(NOT UNIX OR APPLE)" "if(NOT UNIX)"
+
+    substituteInPlace ssl/bio_ssl.cc \
+       --replace-fail \
+         "#if !defined(OPENSSL_WASM_WASI)" \
+         "#if !defined(OPENSSL_WASM_WASI) && !defined(__FreeBSD__)"
   '';
 
   preConfigure = ''

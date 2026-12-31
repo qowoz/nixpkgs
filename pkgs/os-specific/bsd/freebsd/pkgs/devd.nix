@@ -42,6 +42,9 @@ mkDerivation {
   NIX_CFLAGS_COMPILE = [
     "-Wno-c++20-extensions"
     "-Wno-nullability-completeness"
+    "-Wno-ignored-attributes"
+    "-Wno-c++23-extensions"
+    "-Wno-pragma-clang-attribute"
   ];
 
   postInstall = ''

@@ -88,6 +88,7 @@ stdenv.mkDerivation (finalAttrs: {
     # and provides little utility to us downstream.
     (lib.cmakeBool "TBB_STRICT" false)
     (lib.cmakeBool "TBB_TEST" finalAttrs.finalPackage.doCheck)
+    (lib.cmakeFeature "CMAKE_CXX_FLAGS" "-include algorithm")
   ]
   ++ lib.optionals stdenv.hostPlatform.isDarwin [
     (lib.cmakeFeature "CMAKE_INSTALL_NAME_DIR" "${placeholder "out"}/lib")

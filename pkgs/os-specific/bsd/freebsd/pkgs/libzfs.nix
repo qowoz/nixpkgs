@@ -77,6 +77,8 @@ mkDerivation {
     "debug"
   ];
 
+  NIX_CFLAGS_COMPILE = "-Wno-error=unused-but-set-global";
+
   MK_TESTS = "no";
 
   meta = {

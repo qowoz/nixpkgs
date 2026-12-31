@@ -18,6 +18,8 @@ mkDerivation {
     sed -E -i -e "s|..DESTDIR./etc|\''${CONFDIR}|g" $BSDSRCDIR/usr.bin/login/Makefile
   '';
 
+  NIX_CFLAGS_COMPILE = "-Wno-error=unused-but-set-global";
+
   MK_TESTS = "no";
   MK_SETUID_LOGIN = "no";
 

@@ -103,7 +103,7 @@ mkDerivation rec {
 
   AWK = "${buildPackages.gawk}/bin/awk";
 
-  CWARNEXTRA = "-Wno-error=shift-negative-value -Wno-address-of-packed-member";
+  CWARNEXTRA = "-Wno-error=shift-negative-value -Wno-address-of-packed-member -Wno-error=unused-but-set-global";
 
   hardeningDisable = [
     "pic" # generates relocations the linker can't handle
